@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="employee_t28_direct_manager" model="hr.employee">
+            <field name="name">Quản lý trực tiếp T28</field>
+        </record>
+        <record id="employee_t28" model="hr.employee">
+            <field name="name">Nhân viên T28</field>
+            <field name="barcode">T28</field>
+            <field name="parent_id" ref="employee_t28_direct_manager"/>
+            <field name="tz">Asia/Ho_Chi_Minh</field>
+        </record>
+    </data>
+</odoo>
+

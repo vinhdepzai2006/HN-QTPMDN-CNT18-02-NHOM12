@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_attendance_reconciliation_badges"
+        name="Hồ sơ thẻ chấm công"
+        parent="hr.menu_hr_root"
+        action="action_employee_badge_profiles"
+        sequence="35"
+        groups="hr.group_hr_user"/>
+    <menuitem
+        id="menu_attendance_reconciliation_shifts"
+        name="Lịch ca"
+        parent="hr.menu_hr_root"
+        action="action_attendance_shifts"
+        sequence="36"
+        groups="doi_chieu_cham_cong.group_shift_scheduler,doi_chieu_cham_cong.group_hr_badge_officer"/>
+</odoo>
+

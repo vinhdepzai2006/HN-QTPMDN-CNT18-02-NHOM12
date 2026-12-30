@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_dcc_shift_scheduler,Ca làm việc: người xếp lịch,doi.cham.cong.ca,doi_chieu_cham_cong.group_shift_scheduler,crud,
+access_dcc_shift_attendance_clerk,Ca làm việc: cán bộ chấm công,doi.cham.cong.ca,doi_chieu_cham_cong.group_attendance_clerk,r,
+access_dcc_shift_hr_officer,Ca làm việc: cán bộ nhân sự,doi.cham.cong.ca,doi_chieu_cham_cong.group_hr_badge_officer,r,
+access_dcc_shift_employee_scheduler,Nhân viên: người xếp lịch,hr.employee,doi_chieu_cham_cong.group_shift_scheduler,r,
+rule_dcc_shift_company,Ca làm việc: giới hạn công ty,doi.cham.cong.ca,,crud,"[('company_id', 'in', company_ids + [False])]"

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_badge_list" model="ir.ui.view">
+        <field name="name">hr.employee.attendance.badge.list</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list string="Hồ sơ thẻ chấm công" create="false" delete="false">
+                <field name="name"/>
+                <field name="barcode" string="Mã thẻ"/>
+                <field name="parent_id" string="Quản lý trực tiếp"/>
+                <field name="department_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_employee_badge_search" model="ir.ui.view">
+        <field name="name">hr.employee.attendance.badge.search</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <search string="Hồ sơ thẻ chấm công">
+                <field name="name" string="Nhân viên"/>
+                <field name="barcode" string="Mã thẻ"/>
+                <field name="parent_id" string="Quản lý trực tiếp"/>
+                <field name="department_id" string="Phòng ban"/>
+                <filter name="active_employees" string="Nhân viên đang làm việc" domain="[('active', '=', True)]"/>
+                <group>
+                    <filter name="group_manager" string="Quản lý trực tiếp" domain="[]" context="{'group_by': 'parent_id'}"/>
+                    <filter name="group_department" string="Phòng ban" domain="[]" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_employee_badge_profiles" model="ir.actions.act_window">
+        <field name="name">Hồ sơ thẻ chấm công</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="context">{'search_default_active_employees': 1}</field>
+        <field name="search_view_id" ref="view_employee_badge_search"/>
+    </record>
+
+    <record id="action_employee_badge_profiles_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_employee_badge_list"/>
+        <field name="act_window_id" ref="action_employee_badge_profiles"/>
+    </record>
+    <record id="action_employee_badge_profiles_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hr.view_employee_form"/>
+        <field name="act_window_id" ref="action_employee_badge_profiles"/>
+    </record>
+</odoo>
+

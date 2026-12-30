@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attendance_shift_calendar" model="ir.ui.view">
+        <field name="name">doi.cham.cong.ca.calendar</field>
+        <field name="model">doi.cham.cong.ca</field>
+        <field name="arch" type="xml">
+            <calendar string="Lịch ca" date_start="start_datetime" date_stop="end_datetime"
+                      color="employee_id" mode="week">
+                <field name="name" string="Mã ca"/>
+                <field name="employee_id"/>
+                <field name="shift_date"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_attendance_shift_list" model="ir.ui.view">
+        <field name="name">doi.cham.cong.ca.list</field>
+        <field name="model">doi.cham.cong.ca</field>
+        <field name="arch" type="xml">
+            <list string="Lịch ca" default_order="start_datetime asc">
+                <field name="name" string="Mã ca"/>
+                <field name="employee_id"/>
+                <field name="shift_date"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_shift_form" model="ir.ui.view">
+        <field name="name">doi.cham.cong.ca.form</field>
+        <field name="model">doi.cham.cong.ca</field>
+        <field name="arch" type="xml">
+            <form string="Ca làm việc">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="Mã ca" placeholder="Ví dụ: CD28"/>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="shift_date" readonly="True"/>
+                        </group>
+                        <group string="Thời gian ca">
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_shift_search" model="ir.ui.view">
+        <field name="name">doi.cham.cong.ca.search</field>
+        <field name="model">doi.cham.cong.ca</field>
+        <field name="arch" type="xml">
+            <search string="Lịch ca">
+                <field name="name" string="Mã ca"/>
+                <field name="employee_id"/>
+                <filter name="shift_date" string="Ngày bắt đầu ca" date="shift_date"/>
+                <group>
+                    <filter name="group_employee" string="Nhân viên" domain="[]" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_shift_date" string="Ngày bắt đầu ca" domain="[]"
+                            context="{'group_by': 'shift_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_attendance_shifts" model="ir.actions.act_window">
+        <field name="name">Lịch ca</field>
+        <field name="res_model">doi.cham.cong.ca</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="search_view_id" ref="view_attendance_shift_search"/>
+    </record>
+</odoo>
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="shift_day_t28" model="doi.cham.cong.ca">
+            <field name="name">CA28-NGAY</field>
+            <field name="employee_id" ref="employee_t28"/>
+            <field name="start_datetime">2026-04-10 01:00:00</field>
+            <field name="end_datetime">2026-04-10 09:00:00</field>
+        </record>
+        <record id="shift_night_cd28" model="doi.cham.cong.ca">
+            <field name="name">CD28</field>
+            <field name="employee_id" ref="employee_t28"/>
+            <field name="start_datetime">2026-04-10 15:00:00</field>
+            <field name="end_datetime">2026-04-10 23:00:00</field>
+        </record>
+    </data>
+</odoo>
+
